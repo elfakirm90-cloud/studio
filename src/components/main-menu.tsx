@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { BookOpen, Pencil, FileText, Gamepad2 } from 'lucide-react';
+import { BookOpen, Pencil, FileText, Gamepad2, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import type { Section } from '@/app/page';
 
 interface MainMenuProps {
@@ -12,25 +12,25 @@ const menuItems = [
   {
     id: 'modules' as Section,
     label: 'Modules de Cours',
-    icon: <BookOpen className="h-10 w-10 mb-4 text-primary-foreground" />,
+    icon: <BookOpen className="h-8 w-8 text-primary" />,
     description: 'Explorez les supports de cours et les résumés.'
   },
   {
     id: 'exercises' as Section,
     label: 'Banque d\'Exercices',
-    icon: <Pencil className="h-10 w-10 mb-4 text-primary-foreground" />,
+    icon: <Pencil className="h-8 w-8 text-primary" />,
     description: 'Entraînez-vous avec des centaines d\'exercices corrigés.'
   },
   {
     id: 'exam' as Section,
     label: 'Simulation d\'Examens',
-    icon: <FileText className="h-10 w-10 mb-4 text-primary-foreground" />,
+    icon: <FileText className="h-8 w-8 text-primary" />,
     description: 'Mettez-vous en condition d\'examen avec nos simulations.'
   },
   {
     id: 'games' as Section,
     label: 'Jeux Éducatifs',
-    icon: <Gamepad2 className="h-10 w-10 mb-4 text-primary-foreground" />,
+    icon: <Gamepad2 className="h-8 w-8 text-primary" />,
     description: 'Apprenez en vous amusant avec nos quiz et jeux.'
   },
 ];
@@ -38,23 +38,35 @@ const menuItems = [
 const MainMenu: FC<MainMenuProps> = ({ setActiveSection }) => {
   return (
     <div className="text-center">
-      <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4">
-        Bienvenue sur BacPro Éclair
-      </h1>
-      <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
-        Votre compagnon tout-en-un pour réussir le Baccalauréat Professionnel au Maroc.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="mb-16">
+        <div className="inline-block bg-primary text-primary-foreground p-4 rounded-full mb-6 shadow-lg">
+          <Award className="h-10 w-10" />
+        </div>
+        <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4">
+          Bienvenue sur BacPro Éclair
+        </h1>
+        <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto">
+          Votre compagnon tout-en-un pour réussir le Baccalauréat Professionnel au Maroc. Nous offrons des outils interactifs, des ressources complètes et des conseils personnalisés pour vous aider à atteindre l'excellence académique et à préparer votre avenir professionnel.
+        </p>
+      </div>
+
+      <h2 className="text-3xl font-headline font-bold mb-8">Explorez nos Outils</h2>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {menuItems.map((item) => (
             <Card
               key={item.id}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all transform hover:-translate-y-1 cursor-pointer shadow-lg hover:shadow-xl rounded-lg"
+              className="hover:shadow-xl hover:-translate-y-2 transition-all cursor-pointer group"
               onClick={() => setActiveSection(item.id)}
             >
-              <CardContent className="p-8 flex flex-col items-center justify-center">
-                {item.icon}
-                <h2 className="text-2xl font-headline font-semibold mb-2">{item.label}</h2>
-                <p className="text-primary-foreground/80">{item.description}</p>
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  {item.icon}
+                  <CardTitle className="font-headline text-xl text-left">{item.label}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground text-left">{item.description}</p>
               </CardContent>
             </Card>
         ))}
