@@ -3,21 +3,25 @@ export const materias = [
     id: 1,
     nombre: 'Mathématiques',
     descripcion: 'Modules couvrant l\'algèbre, la géométrie, et le calcul.',
+    ressources: ['Résumés de cours', 'Fiches de révision', 'Vidéos explicatives', 'Exercices corrigés'],
   },
   {
     id: 2,
     nombre: 'Physique-Chimie',
     descripcion: 'Principes fondamentaux de la physique et de la chimie appliqués.',
+    ressources: ['Fiches de révision', 'Travaux pratiques', 'Vidéos de démonstration'],
   },
   {
     id: 3,
     nombre: 'Informatique',
     descripcion: 'Introduction à la programmation, aux algorithmes et aux bases de données.',
+    ressources: ['Tutoriels vidéo', 'Projets pratiques', 'Quiz interactifs', 'Résumés de cours'],
   },
   {
     id: 4,
     nombre: 'Français',
     descripcion: 'Analyse de textes, grammaire et techniques de communication.',
+    ressources: ['Analyse littéraire', 'Exercices de grammaire', 'Guides de rédaction'],
   },
 ];
 
@@ -38,13 +42,29 @@ export const exercices = [
     respuestaCorrecta: 'H2O',
     explicacion: 'L\'eau est composée de deux atomes d\'hydrogène (H) et d\'un atome d\'oxygène (O).',
   },
-    {
+  {
     id: 3,
     materia: 'Informatique',
     pregunta: 'Quel langage est utilisé pour styliser les pages web?',
     opciones: ['HTML', 'JavaScript', 'Python', 'CSS'],
     respuestaCorrecta: 'CSS',
     explicacion: 'CSS (Cascading Style Sheets) est utilisé pour décrire la présentation d\'un document écrit en HTML.',
+  },
+  {
+    id: 4,
+    materia: 'Français',
+    pregunta: 'Quel est le participe passé du verbe "prendre"?',
+    opciones: ['Prendu', 'Pris', 'Prendé', 'Prond'],
+    respuestaCorrecta: 'Pris',
+    explicacion: 'Le participe passé du verbe "prendre" est "pris". Il est utilisé dans les temps composés comme le passé composé.',
+  },
+  {
+    id: 5,
+    materia: 'Mathématiques',
+    pregunta: 'Quelle est l\'aire d\'un cercle de rayon 3 cm ?',
+    opciones: ['3π cm²', '6π cm²', '9π cm²', '12π cm²'],
+    respuestaCorrecta: '9π cm²',
+    explicacion: 'La formule de l\'aire d\'un cercle est A = π * r². Avec un rayon (r) de 3, l\'aire est A = π * 3² = 9π cm².',
   },
 ];
 
