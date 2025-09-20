@@ -1,4 +1,6 @@
+import type { FC } from 'react';
 import { materias } from '@/lib/data';
+import type { Materia } from '@/lib/data';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { BookOpen, FileText, Video, PencilRuler } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -10,7 +12,11 @@ const icons: { [key: string]: React.ReactNode } = {
   'Français': <FileText className="h-8 w-8 text-primary" />,
 };
 
-const CourseModules = () => {
+interface CourseModulesProps {
+    onSelectMateria: (materia: Materia) => void;
+}
+
+const CourseModules: FC<CourseModulesProps> = ({ onSelectMateria }) => {
   return (
     <div>
       <div className="text-center mb-12">
@@ -19,7 +25,11 @@ const CourseModules = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {materias.map((materia) => (
-          <Card key={materia.id} className="hover:shadow-lg transition-shadow duration-300">
+          <Card 
+            key={materia.id} 
+            className="hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+            onClick={() => onSelectMateria(materia)}
+            >
             <CardHeader className="flex flex-row items-start gap-4">
               <div className="bg-primary/10 p-3 rounded-full">
                 {icons[materia.nombre] || <BookOpen className="h-8 w-8 text-primary" />}
@@ -32,9 +42,10 @@ const CourseModules = () => {
             <CardContent>
               <h3 className="font-semibold mb-3 text-foreground">Ressources incluses :</h3>
               <div className="flex flex-wrap gap-2">
-                {materia.ressources.map((ressource, index) => (
+                {materia.ressources.slice(0, 3).map((ressource, index) => (
                     <Badge key={index} variant="secondary">{ressource}</Badge>
                 ))}
+                {materia.ressources.length > 3 && <Badge variant="outline">+{materia.ressources.length - 3} de plus</Badge>}
               </div>
             </CardContent>
           </Card>

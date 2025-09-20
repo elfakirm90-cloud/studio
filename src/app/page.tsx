@@ -14,6 +14,8 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
 import CareerSuggestions from '@/components/career-suggestions';
+import ModuleDetails from '@/components/module-details';
+import type { Materia } from '@/lib/data';
 
 export type Section = 'menu' | 'modules' | 'exercises' | 'exam' | 'games' | 'career';
 
@@ -28,12 +30,17 @@ const PageContent: FC<{
   setActiveSection: (section: Section) => void;
   scores: Scores | null;
   setScores: (scores: Scores | null) => void;
-}> = ({ activeSection, setActiveSection, scores, setScores }) => {
+  selectedMateria: Materia | null;
+  setSelectedMateria: (materia: Materia | null) => void;
+}> = ({ activeSection, setActiveSection, scores, setScores, selectedMateria, setSelectedMateria }) => {
   switch (activeSection) {
     case 'menu':
       return <MainMenu setActiveSection={setActiveSection} />;
     case 'modules':
-      return <CourseModules />;
+        if (selectedMateria) {
+            return <ModuleDetails materia={selectedMateria} />;
+        }
+      return <CourseModules onSelectMateria={setSelectedMateria} />;
     case 'exercises':
       return <ExerciseBank />;
     case 'exam':
@@ -57,6 +64,7 @@ const PageContent: FC<{
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>('menu');
   const [scores, setScores] = useState<Scores | null>(null);
+  const [selectedMateria, setSelectedMateria] = useState<Materia | null>(null);
   
   const FADE_DURATION = 0.3;
 
@@ -67,6 +75,10 @@ export default function Home() {
   };
 
   const handleBack = () => {
+    if (selectedMateria) {
+      setSelectedMateria(null);
+      return;
+    }
     if(activeSection === 'career') {
       setActiveSection('exam');
     } else {
@@ -95,7 +107,7 @@ export default function Home() {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeSection}
+              key={activeSection + (selectedMateria?.id || '')}
               variants={variants}
               initial="initial"
               animate="animate"
@@ -108,6 +120,8 @@ export default function Home() {
                 setActiveSection={setActiveSection} 
                 scores={scores}
                 setScores={setScores}
+                selectedMateria={selectedMateria}
+                setSelectedMateria={setSelectedMateria}
               />
             </motion.div>
           </AnimatePresence>

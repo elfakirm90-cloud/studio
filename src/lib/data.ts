@@ -1,4 +1,11 @@
-export const materias = [
+export type Materia = {
+  id: number;
+  nombre: string;
+  descripcion: string;
+  ressources: string[];
+};
+
+export const materias: Materia[] = [
   {
     id: 1,
     nombre: 'Mathématiques',
@@ -9,7 +16,7 @@ export const materias = [
     id: 2,
     nombre: 'Physique-Chimie',
     descripcion: 'Principes fondamentaux de la physique et de la chimie appliqués.',
-    ressources: ['Fiches de révision', 'Travaux pratiques', 'Vidéos de démonstration'],
+    ressources: ['Fiches de révision', 'Travaux pratiques', 'Vidéos de démonstration', 'Simulations Interactives'],
   },
   {
     id: 3,
@@ -21,7 +28,7 @@ export const materias = [
     id: 4,
     nombre: 'Français',
     descripcion: 'Analyse de textes, grammaire et techniques de communication.',
-    ressources: ['Analyse littéraire', 'Exercices de grammaire', 'Guides de rédaction'],
+    ressources: ['Analyse littéraire', 'Exercices de grammaire', 'Guides de rédaction', 'Dictées audio'],
   },
 ];
 
